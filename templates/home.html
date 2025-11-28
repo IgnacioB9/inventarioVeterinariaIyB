@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Veterinaria Chucky PB</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-paw me-2"></i>
+                <span>Clínica Veterinaria Chucky PB</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center text-left">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contacto</a>
+                    </li>
+                    <li class="nav-item ms-2 ">
+                        <a class="btn btn-warning btn-sm text-dark" href="{% url 'login' %}">
+                            <i class="fas fa-user-shield m-1"></i>Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="text-white py-5" id="inicio" style="position: relative;">
+        <!-- Fondo difuminado -->
+        <img src="{% static 'images/fondo_login.webp' %}"
+            alt="background"
+            style="
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                filter: blur(7px) brightness(0.7);
+                z-index: -1;
+            ">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <i class="fas fa-heart text-danger"></i>
+                        Cuidamos a Tu Mejor Amigo
+                    </h1>
+                    <p class="lead mb-3">Clínica Veterinaria Chucky PB</p>
+                    <p class="fs-5">Atención veterinaria profesional con amor y dedicación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sobre nosotros y Info contacto -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <h2 class="card-title text-primary fw-bold mb-4">
+                                <i class="fas fa-info-circle me-2"></i>Sobre Nosotros
+                            </h2>
+                            <p class="lead">En la <strong>Clínica Veterinaria Chucky PB</strong>, nos dedicamos al cuidado integral de tus mascotas con profesionalismo y dedicación.</p>
+                            <p>Nuestro equipo está comprometido con brindar atención veterinaria de calidad, tratando a cada mascota con el amor y respeto que merece. Entendemos que tu compañero es parte de tu familia, por eso trabajamos para ofrecerle la mejor atención posible.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100 bg-light">
+                        <div class="card-body p-4">
+                            <h4 class="card-title text-primary fw-bold mb-4">
+                                <i class="fas fa-address-card me-2"></i>Información de Contacto
+                            </h4>
+                            <div class="mb-3">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>Dirección:</strong> Av. San miguel, Talca, Maule, Chile
+                            </div>
+                            <div class="mb-3">
+                                <i class="fas fa-phone text-primary me-2"></i>
+                                <strong>Teléfono:</strong> +569 98765432
+                            </div>
+                            <div class="mb-3">
+                                <i class="fas fa-envelope text-primary me-2"></i>
+                                <strong>Email:</strong> chuckypb@veterinaria.com
+                            </div>
+                            <div class="mb-0">
+                                <i class="fas fa-clock text-primary me-2"></i>
+                                <strong>Horario:</strong>
+                                <div class="ms-4 mt-1">
+                                    Lun - Vie: 8:00 AM - 8:00 PM<br>
+                                    Sáb: 9:00 AM - 2:00 PM
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-5 bg-white" id="servicios">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold text-primary mb-3">Nuestros Servicios</h2>
+                <p class="text-muted">Ofrecemos atención integral para el bienestar de tu mascota</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="text-primary mb-3">
+                                <i class="fas fa-stethoscope fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Consultas Generales</h5>
+                            <p class="card-text text-muted">Exámenes de rutina y diagnóstico profesional para mantener la salud de tu mascota.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="text-success mb-3">
+                                <i class="fas fa-syringe fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Vacunación</h5>
+                            <p class="card-text text-muted">Programa completo de vacunación para proteger a tu mascota de enfermedades.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="text-danger mb-3">
+                                <i class="fas fa-x-ray fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Cirugía</h5>
+                            <p class="card-text text-muted">Procedimientos quirúrgicos con equipamiento moderno y cuidado post-operatorio.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="text-warning mb-3">
+                                <i class="fas fa-capsules fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Farmacia</h5>
+                            <p class="card-text text-muted">Medicamentos y productos veterinarios de calidad para el tratamiento de tu mascota.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="text-info mb-3">
+                                <i class="fas fa-shower fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Peluquería</h5>
+                            <p class="card-text text-muted">Servicios de grooming y estética para que tu mascota luzca hermosa.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="text-danger mb-3">
+                                <i class="fas fa-ambulance fa-3x"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Emergencias 24/7</h5>
+                            <p class="card-text text-muted">Atención de urgencias las 24 horas para cuando más nos necesites.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-paw me-2"></i>Chucky PB
+                    </h5>
+                    <p class="text-white-50">Cuidando a tus mascotas con amor y profesionalismo.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="#inicio" class="text-white-50 text-decoration-none">
+                                <i class="fas fa-angle-right me-1"></i>Inicio
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#servicios" class="text-white-50 text-decoration-none">
+                                <i class="fas fa-angle-right me-1"></i>Servicios
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="#contacto" class="text-white-50 text-decoration-none">
+                                <i class="fas fa-angle-right me-1"></i>Contacto
+                            </a>
+                        </li>
+                        
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3">Síguenos</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white-50 fs-4">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-white-50 fs-4">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white-50 fs-4">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center text-white-50">
+                <p class="mb-0">&copy; 2025 Clínica Veterinaria Chucky PB. Todos los derechos reservados. IgnacioB y BenjaminP</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

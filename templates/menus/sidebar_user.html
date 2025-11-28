@@ -1,0 +1,27 @@
+{% load static %}
+
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+  <div class="user-profile">
+    <div class="user-image">
+      <img src="{% static 'images/faces/face28.png' %}" alt="profile">
+    </div>
+
+    <!-- Nombre del usuario logueado -->
+    <div class="username">
+      {{ request.user.username }}
+    </div>
+    <div class="user-designation">
+      Usuario
+    </div>
+  </div>
+
+  <ul class="nav">
+    <li class="nav-item {% if request.resolver_match.url_name == 'lista_productos' %}active{% endif %}">
+      <a class="nav-link" href="{% url 'lista_productos' %}">
+        <i class="icon-box menu-icon mx-3"></i>
+        <span class="menu-title">Inventario</span>
+      </a>
+    </li>
+  </ul>
+
+</nav>

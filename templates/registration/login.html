@@ -1,0 +1,109 @@
+{% extends 'base_login.html' %}
+
+{% load static %}
+
+{% block contenido %}
+
+<body>
+
+  <!-- Fondo difuminado -->
+  <img src="{% static 'images/fondo_login.webp' %}"
+    alt="background"
+    style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(8px) brightness(0.7);
+        z-index: -1;
+      ">
+
+  <div
+    class="container-scroller d-flex justify-content-center align-items-center"
+    style="min-height: 100vh;">
+    <div class="col-lg-6 d-flex shadow-lg justify-content-center"
+      style="border-radius: 15px; color:white; background-color: rgba(214, 212, 212, 0.8);">
+      <div class="col-lg-12 d-flex align-items-center justify-content-center">
+        <div class="auth-form-transparent text-left p-4 color-white">
+          <div class="text-center mb-4">
+            <h2>Sistema de Gestión Veterinaria</h2>
+            <h6 class="font-weight-light">¡Bienvenido!</h6>
+          </div>
+
+          <form class="user" method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+              <label for="exampleInputEmail">Nombre de usuario</label>
+              <div class="input-group">
+                <div class="input-group-prepend bg-transparent">
+                  <span class="input-group-text border-right-0">
+                    <i class="mdi mdi-account-outline text-info"></i>
+                  </span>
+                </div>
+                <input type="text"
+                  class="form-control form-control-user border-left-0 p-2"
+                  id="id_username" name="username"
+                  placeholder="Nombre de usuario">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="exampleInputPassword">Contraseña </label>
+              <div class="input-group">
+                <div class="input-group-prepend bg-transparent">
+                  <span class="input-group-text border-right-0">
+                    <i class="mdi mdi-lock-outline text-info"></i>
+                  </span>
+                </div>
+                <input type="password" name="password"
+                  class="form-control form-control-lg border-left-0 p-2"
+                  id="id_password" placeholder="Contraseña">
+              </div>
+            </div>
+
+            <div class="my-2 d-flex justify-content-between align-items-center ">
+              <div class="form-check-info form-check">
+                <label class="form-check-label ">
+                  <input type="checkbox " class="form-check-input ">
+                  Recuerdame
+                </label>
+              </div>
+              <a href="#" class="auth-link text-left">¿Olvidaste tu
+                contraseña?</a>
+            </div>
+
+            <div class="my-3">
+              <button
+                class="btn btn-block btn-info btn-lg font-weight-medium auth-form-btn"
+                type="submit">Iniciar sesión</button>
+            </div>
+
+            <div class="mb-2 d-flex">
+              <button type="button"
+                class="btn btn-facebook auth-form-btn flex-grow mr-1">
+                <i class="mdi mdi-facebook mr-2"></i>
+                Facebook
+              </button>
+              <button type="button"
+                class="btn btn-google auth-form-btn flex-grow ml-1">
+                <i class="mdi mdi-google mr-2"></i>
+                Google
+              </button>
+            </div>
+
+            <div class="text-center mt-4 font-weight-light">
+              No tienes una cuenta? <a href="{% url 'signup' %}"
+                class="text-info">Registrar</a>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+{% endblock %}
