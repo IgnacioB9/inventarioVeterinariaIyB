@@ -30,7 +30,7 @@ urlpatterns = [
     # APP de productos
     path('productos/', include('gestorProductosApp.urls')),
     
-    #
+    #Panel de administracion
     path('Panel_Admin/', Panel_Admin, name='base'),
     
     #pagina home publica como pagina principal

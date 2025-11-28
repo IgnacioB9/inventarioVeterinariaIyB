@@ -6,7 +6,6 @@ from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib import messages
 from django.contrib.auth.models import User
-
 from .forms import SignUpForm, UserUpdateForm
 from .models import Usuario
 
@@ -52,7 +51,6 @@ class UserDeleteView(LoginRequiredMixin, SuperUserRequiredMixin, DeleteView):
     def form_valid(self, form):
         user_to_delete = self.get_object()
 
-        # No dejar que alguien se borre a sí mismo
         if user_to_delete.id == self.request.user.id:
             messages.error(self.request, "No puedes eliminar tu propia cuenta.")
             return render(self.request, self.template_name, {'object': user_to_delete})

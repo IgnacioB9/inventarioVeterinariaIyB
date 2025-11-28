@@ -20,7 +20,7 @@ class ProductoListView(LoginRequiredMixin, ListView):
             # Admin ve todos los productos
             return Producto.objects.all()
         else:
-            # Usuario normal solo ve los productos que él creó
+            # Usuario normal solo ve los productos que el creo
             return Producto.objects.filter(creado_por=user)
 
 class ProductoCreateView(SuccessMessageMixin, CreateView):
@@ -28,7 +28,7 @@ class ProductoCreateView(SuccessMessageMixin, CreateView):
     form_class = ProductoForm
     template_name = 'gestorProductosApp/form_producto.html'
     success_url = reverse_lazy('lista_productos')
-    success_message = "Producto '%(nombre)s' creado exitosamente."
+    success_message = "Producto '%(nombre)s' creado exitosamente..."
     
     def form_valid(self, form):
         form.instance.creado_por = self.request.user
@@ -49,13 +49,14 @@ class ProductoDeleteView(DeleteView):
     def dispatch(self, request, *args, **kwargs):
         # Solo superusuario puede eliminar
         if not request.user.is_superuser:
-            messages.error(request, "Solo el administrador puede eliminar productos.")
+            messages.error(request, "Solo el administrador puede eliminar productos...")
             return redirect('lista_productos')
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
-        messages.success(self.request, "El producto fue eliminado correctamente.")
+        messages.success(self.request, "El producto fue eliminado correctamente...")
         return super().form_valid(form)
+
 
 # --- VISTAS DE CATEGORÍAS ---
 
@@ -70,7 +71,7 @@ class CategoriaCreateView(SuccessMessageMixin, CreateView):
     form_class = CategoriaForm
     template_name = 'gestorProductosApp/form_categoria.html'
     success_url = reverse_lazy('lista_categorias')
-    success_message = "Categoría creada exitosamente."
+    success_message = "Categoría creada exitosamente..."
     
 
 class CategoriaUpdateView(SuccessMessageMixin, UpdateView):
@@ -78,14 +79,14 @@ class CategoriaUpdateView(SuccessMessageMixin, UpdateView):
     form_class = CategoriaForm
     template_name = 'gestorProductosApp/form_categoria.html'
     success_url = reverse_lazy('lista_categorias')
-    success_message = "Categoría actualizada correctamente."
+    success_message = "Categoría actualizada correctamente..."
     
 
 class CategoriaDeleteView(DeleteView):
     model = Categoria
-    template_name = 'gestorProductosApp/producto_eliminado.html' # Podemos reusar el template de confirmación
+    template_name = 'gestorProductosApp/producto_eliminado.html' 
     success_url = reverse_lazy('lista_categorias')
 
     def form_valid(self, form):
-        messages.success(self.request, "Categoría eliminada.")
+        messages.success(self.request, "Categoría eliminada...")
         return super().form_valid(form)

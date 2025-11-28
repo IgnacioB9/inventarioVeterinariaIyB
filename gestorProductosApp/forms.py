@@ -18,7 +18,7 @@ class ProductoForm(forms.ModelForm):
         widgets = {
             'nombre': forms.TextInput(attrs={'class': 'form-control'}),
             'descripcion': forms.Textarea(attrs={'class': 'form-control', 'rows': 2}),
-            'categoria': forms.Select(attrs={'class': 'form-select'}), # Estilo Bootstrap para Select
+            'categoria': forms.Select(attrs={'class': 'form-select'}), 
             'precio': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.01'}),
             'stock': forms.NumberInput(attrs={'class': 'form-control'}),
         }
