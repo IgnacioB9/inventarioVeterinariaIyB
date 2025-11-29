@@ -24,7 +24,7 @@ urlpatterns = [
     # APP de usuarios
     path('cuentas/', include('gestorUserApp.urls')),
 
-    # Autenticación (login/logout/password)
+    # Autenticación 
     path('cuentas/', include('django.contrib.auth.urls')),
 
     # APP de productos
