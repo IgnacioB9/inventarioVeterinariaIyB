@@ -94,7 +94,6 @@
       });
   </script>
 
-  <!-- Script para que los mensajes desaparezcan solos -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
         const alerts = document.querySelectorAll('#mensajes-alert .alert');
@@ -102,7 +101,7 @@
             setTimeout(function() {
                 let bsAlert = new bootstrap.Alert(alert);
                 bsAlert.close();
-            }, 3000); // 3 segundos
+            }, 3000);
         });
     });
   </script>
